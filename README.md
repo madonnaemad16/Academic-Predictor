@@ -1,4 +1,4 @@
-# Academic Performance Predictor
+# Academic Predictor
 
 An end-to-end data analytics and machine learning pipeline built in **R** to predict student exam performance, validate statistical hypotheses, and uncover key academic, behavioral, and socioeconomic drivers.
 
@@ -20,7 +20,7 @@ An end-to-end data analytics and machine learning pipeline built in **R** to pre
 ## Repository Structure
 
 ```text
-academic-performance-predictor/
+academic-predictor/
 ├── data/       # Raw and cleaned CSV datasets
 ├── scripts/    # R scripts for cleaning, EDA, hypothesis testing, and modeling
 ├── outputs/    # Generated plots, charts, and model evaluation summaries
