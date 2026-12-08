@@ -1,0 +1,14 @@
+# RStudio / R files
+.Rhistory
+.RData
+.RDataTmp
+.Ruserdata
+*.Rproj
+.Rproj.user/
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.bak
