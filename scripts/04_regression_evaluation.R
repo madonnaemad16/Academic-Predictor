@@ -1,18 +1,8 @@
 # ============================================================
 # Academic Predictor - Part 4: Multiple Linear Regression & Evaluation
 # Target: Exam_Score   |   Dataset: Student Performance Factors (Kaggle)
-#
-# Follows the course material:
-#   - Lecture 8 (Linear Regression): scatterplot matrix with pairs(),
-#     lm(), reading coefficients, m-1 dummy variables for categories,
-#     warning about the intercept.
-#   - Lab "Regression Models": cor(), lm(), summary(fit),
-#     prediction by hand (coefficients) and with predict().
-#   - Project requirements: training/testing split, R2, RMSE, MAE.
-#
 # Only base R is used (no extra packages).
 # Run with the working directory set to the repo folder
-# (same convention as the other scripts: data/ , outputs/)
 # ============================================================
 
 dir.create("outputs", showWarnings = FALSE)
@@ -27,10 +17,8 @@ str(df)
 colSums(is.na(df))        # every column should be 0
 
 # ---------------- 2. Categorical variables -> factors ----------------
-# Lecture: a category with m values is represented by m-1 binary (0/1)
-# variables; the left-out category is the REFERENCE case.
-# lm() does this automatically for factors. The FIRST level listed is
-# the reference level.
+# A category with m values is represented by m-1 binary (0/1) variables; the left-out category is the REFERENCE case.
+# lm() does this automatically for factors. The FIRST level listed is the reference level.
 
 lmh_cols <- c("Parental_Involvement", "Access_to_Resources", "Motivation_Level",
               "Family_Income", "Teacher_Quality")
@@ -54,7 +42,7 @@ stopifnot(sum(is.na(df)) == 0)
 
 str(df)
 
-# ---------------- 3. Look at the data before modelling (as in the lecture/lab) ----------------
+# ---------------- 3. Look at the data before modelling ----------------
 # The basic assumption of linear regression is a linear relationship
 # between the outcome and the inputs -> scatterplot matrix with pairs()
 # and correlations with cor().
@@ -70,8 +58,7 @@ pairs(df[, c(num_cols, "Exam_Score")], pch = 20, cex = 0.3, col = "blue",
       main = "Scatterplot Matrix: Numeric Predictors and Exam_Score")
 dev.off()
 
-# Lecture warning: the intercept is the estimate for ALL numeric inputs = 0
-# and the reference category. Check whether such students exist in the data.
+# Warning: the intercept is the estimate for ALL numeric inputs = 0 and the reference category. Check whether such students exist in the data.
 print(sapply(df[, num_cols], range))
 
 # ---------------- 4. Train / test split (80 / 20) ----------------
@@ -140,11 +127,8 @@ fit <- fitted(model)
 # Share of training students predicted within +/- 1 point
 share_within_1 <- mean(abs(res) <= 1)
 
-# Multicollinearity: correlation between the predictor columns used by lm()
-# (dummy variables included). Values close to +1 / -1 would be a warning.
-# Dummy columns that come from the SAME variable (e.g. Teacher_QualityMedium
-# and Teacher_QualityHigh) are always correlated by construction, so those
-# pairs are ignored.
+# Multicollinearity: correlation between the predictor columns used by lm() (dummy variables included). Values close to +1 / -1 would be a warning.
+# Dummy columns that come from the SAME variable (e.g. Teacher_QualityMedium and Teacher_QualityHigh) are always correlated by construction, so those pairs are ignored.
 X_full   <- model.matrix(model)
 var_id   <- attr(X_full, "assign")[-1]          # which original variable each column belongs to
 X        <- X_full[, -1]
@@ -156,9 +140,7 @@ max_pair_names <- colnames(cor_X)[max_pair]
 
 # ---------------- 9. Students with very large errors ----------------
 # A prediction error is: actual score - predicted score.
-# We flag |error| > 5 points. The check below prints the gap between the
-# largest error that is NOT flagged and the smallest one that is, so you can
-# see the choice of 5 is not critical.
+# We flag |error| > 5 points. The check below prints the gap between the largest error that is NOT flagged and the smallest one that is, so you can see the choice of 5 is not critical.
 
 cut_off    <- 5
 err_train  <- res
@@ -196,9 +178,7 @@ write.csv(flagged_rows, "outputs/regression_large_residuals.csv", row.names = FA
 # How much of the squared test error comes from the flagged test students?
 share_sse_flagged <- sum(err_test[flag_test]^2) / sum(err_test^2)
 
-# Sensitivity check (NOT a replacement model): the same lm() refitted on the
-# training rows WITHOUT the flagged students, to see what they do to the
-# coefficients. Both versions are evaluated on the same test set.
+# Sensitivity check (NOT a replacement model): the same lm() refitted on the training rows WITHOUT the flagged students, to see what they do to the coefficients. Both versions are evaluated on the same test set.
 model_b <- lm(Exam_Score ~ ., data = train[!flag_train, ])
 pred_b  <- predict(model_b, newdata = test)
 
