@@ -81,7 +81,7 @@ print(model_summary)    # coefficients, std. errors, t-values, p-values, R2, adj
 # A missing coefficient (NA) would mean a factor level is absent from the training data
 if (any(is.na(coef(model)))) warning("Some coefficients are NA - check factor levels")
 
-# ---------------- 6. Prediction: by hand and with predict() (as in the lab) ----------------
+# ---------------- 6. Prediction: by hand and with predict() ----------------
 
 # (a) By hand: intercept + sum(coefficient * value) for the first test student
 first_student <- test[1, ]
