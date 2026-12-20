@@ -16,12 +16,11 @@ K-Means was chosen for this task because all selected clustering features are nu
 Using the **Elbow Method** (`outputs/kmeans_elbow.png`), we evaluated Total Within-Cluster Sum of Squares for `k = 1` to `10` (`set.seed(123)`, `iter.max = 50`, `nstart = 10`). Because the elbow curve decreases gradually without a sharp bend, we selected **k = 3** for interpretability (segmenting students into three actionable profiles) while capturing **30.65%** of the total variance (`betweenss / totss = 0.3065`).
 
 ## 4. Performance Measures & Evaluation (Deliverable i)
-To evaluate clustering quality, we computed three validation checks in `scripts/05_kmeans_clustering.R`:
+To evaluate clustering quality, we computed two validation checks in `scripts/05_kmeans_clustering.R`:
 - **Variance Explained (`kc$betweenss / kc$totss`):** **30.65%** of total variance is explained by the 3 cluster centroids.
-- **Average Silhouette Score (`cluster::silhouette`):** **0.188** across all `6,607` students.
 - **External Validation via One-Way ANOVA (`aov(Exam_Score ~ factor(Cluster))`):** **`F(2, 6604) = 825.4, p < 2e-16`**, confirming statistically significant exam score differences across all 3 clusters. **Tukey's HSD** shows every pair differs significantly (`p adj = 0`): Cluster 1 (`69.08`) > Cluster 3 (`67.73`, `-1.36`) > Cluster 2 (`65.17`, `-3.91` vs. Cluster 1, `+2.55` for Cluster 3 vs. Cluster 2).
 
-An average silhouette score of `0.188` indicates a **weak-to-moderate cluster structure**, which is expected for real-world student behavior data where students fall along a continuous spectrum rather than completely isolated groups. Even with moderate overlap, ANOVA (`F = 825.4`) and cross-tabulation against `Exam_Score` tiers confirm that the clusters separate high-performing and at-risk students meaningfully.
+The `30.65%` variance explained indicates moderate overlap between clusters, which is expected for real-world student behavior data where students fall along a continuous spectrum rather than completely isolated groups. Even with moderate overlap, ANOVA (`F = 825.4`) and cross-tabulation against `Exam_Score` tiers confirm that the clusters separate high-performing and at-risk students meaningfully.
 
 ## 5. Cluster Profiles (Original Units)
 

@@ -45,17 +45,9 @@ kc$size
 kc$centers
 head(kc$cluster, 30)
 
-# 4b. Clustering evaluation metrics (Variance Explained & Silhouette Score)
+# 4b. Clustering evaluation metric (Variance Explained)
 variance_explained <- kc$betweenss / kc$totss
 print(paste("Variance Explained (betweenss / totss):", round(variance_explained * 100, 2), "%"))
-
-library(cluster)
-set.seed(123)
-sil_idx <- sample(nrow(new_data), 2000)
-dist_matrix <- dist(new_data[sil_idx, ])
-sil <- silhouette(kc$cluster[sil_idx], dist_matrix)
-avg_sil <- mean(sil[, "sil_width"])
-print(paste("Average Silhouette Score (2,000-row sample, k = 3):", round(avg_sil, 4)))
 
 # 5. Compare clusters with student Exam_Score levels (Low, Medium, High)
 cleaned_data$Performance_Level <- ifelse(cleaned_data$Exam_Score < 65, "Low",

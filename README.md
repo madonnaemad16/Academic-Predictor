@@ -5,7 +5,7 @@ An end-to-end data analytics and machine learning pipeline built in **R** to pre
 ## Overview
 
 - **Dataset:** [Student Performance Factors (Kaggle)](https://www.kaggle.com/datasets/lainguyn123/student-performance-factors) — ~6,600 records across 20 numerical and categorical attributes.
-- **Tech Stack:** R, following the course labs (base R graphics, `lattice`, `cluster`)
+- **Tech Stack:** R, following the course labs (base R graphics, `lattice`)
 - **Methodology:** the six phases of the Data Analytics Lifecycle (Discovery → Data Preparation → Model Planning → Model Building → Communicate Results → Operationalize)
 
 ## Methodology
@@ -40,7 +40,7 @@ Open `Academic-Predictor.Rproj` in RStudio and run the scripts in this order:
 | `scripts/03_hypothesis_tests.R` | t-tests, ANOVA + Tukey, correlation test |
 | `scripts/05_kmeans_clustering.R` | K-Means clustering |
 
-Packages: `lattice` (hypothesis tests), `cluster` (K-Means silhouette score).
+Packages: `lattice` (hypothesis tests).
 
 ## Train/Test Split (for the regression part)
 
