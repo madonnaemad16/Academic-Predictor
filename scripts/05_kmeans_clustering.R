@@ -74,6 +74,20 @@ cluster_means <- aggregate(
 print("Cluster Averages:")
 print(cluster_means)
 
+# 6b. Statistical validation: ANOVA & TukeyHSD on Exam_Score across clusters
+cluster_anova <- aov(Exam_Score ~ factor(Cluster), data = cleaned_data)
+print("ANOVA of Exam_Score across Clusters:")
+print(summary(cluster_anova))
+print("Tukey HSD Pairwise Comparisons:")
+print(TukeyHSD(cluster_anova))
+
+# 6c. Save cluster summary tables to CSV for reproducibility
+write.csv(cluster_means, "outputs/kmeans_cluster_means.csv", row.names = FALSE)
+perf_crosstab <- as.data.frame.matrix(table(cleaned_data$Performance_Level, kc$cluster))
+perf_crosstab$Performance_Level <- rownames(perf_crosstab)
+perf_crosstab <- perf_crosstab[, c("Performance_Level", "1", "2", "3")]
+write.csv(perf_crosstab, "outputs/kmeans_performance_crosstab.csv", row.names = FALSE)
+
 # 7. Plot the clusters and their centers
 colors <- c("red", "blue", "darkgreen")
 
@@ -113,7 +127,25 @@ legend("bottomright",
        pch = 16)
 dev.off()
 
-# 8. Barplot of average Exam_Score for each cluster
+# 8. Plot Attendance vs Tutoring Sessions (shows Cluster 3 separation clearly)
+png("outputs/kmeans_attendance_vs_tutoring.png", width = 800, height = 600)
+plot(cleaned_data$Tutoring_Sessions, cleaned_data$Attendance,
+     col = colors[kc$cluster],
+     pch = 16,
+     main = "Student Clusters: Tutoring Sessions vs Attendance",
+     xlab = "Tutoring Sessions per Month",
+     ylab = "Attendance (%)")
+points(cluster_means$Tutoring_Sessions, cluster_means$Attendance,
+       col = colors,
+       pch = 8,
+       cex = 2)
+legend("bottomright",
+       legend = c("Cluster 1 (High Attendance)", "Cluster 2 (Low Attendance)", "Cluster 3 (High Tutoring)"),
+       col = colors,
+       pch = 16)
+dev.off()
+
+# 9. Barplot of average Exam_Score for each cluster
 png("outputs/kmeans_exam_scores.png", width = 800, height = 600)
 barplot(cluster_means$Exam_Score,
         names.arg = c("Cluster 1", "Cluster 2", "Cluster 3"),

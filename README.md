@@ -38,6 +38,7 @@ Open `Academic-Predictor.Rproj` in RStudio and run the scripts in this order:
 | `scripts/01_preprocessing.R` | Cleaning, encoding, scaling, train/test split |
 | `scripts/EDA_member2.R` | Exploratory data analysis |
 | `scripts/03_hypothesis_tests.R` | t-tests, ANOVA + Tukey, correlation test |
+| `scripts/04_linear_regression.R` | Multiple linear regression (`lm`) and evaluation |
 | `scripts/05_kmeans_clustering.R` | K-Means clustering |
 
 Packages: `lattice` (hypothesis tests), `cluster` (K-Means silhouette score).

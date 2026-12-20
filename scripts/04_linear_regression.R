@@ -1,18 +1,10 @@
 # Task 4: Multiple Linear Regression
 # Dataset: Student Performance Factors
 
-# 1. Load the encoded dataset (prepared for regression in 01_preprocessing.R)
-encoded_data <- read.csv("data/encoded_data.csv", na.strings = "", header = TRUE)
+# 1. Load the pre-split encoded training and testing sets (prepared in 01_preprocessing.R)
+train_data <- read.csv("data/train_data.csv", na.strings = "", header = TRUE)
+test_data  <- read.csv("data/test_data.csv", na.strings = "", header = TRUE)
 dir.create("outputs", showWarnings = FALSE)
-
-dim(encoded_data)
-str(encoded_data)
-
-# 2. Split the dataset into Training (70%) and Testing (30%) sets
-set.seed(123)
-ind <- sample(2, nrow(encoded_data), prob = c(0.7, 0.3), replace = TRUE)
-train_data <- encoded_data[ind == 1, ]
-test_data  <- encoded_data[ind == 2, ]
 
 print(paste("Training rows:", nrow(train_data)))
 print(paste("Testing rows:", nrow(test_data)))

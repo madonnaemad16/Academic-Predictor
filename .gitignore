@@ -3,7 +3,6 @@
 .RData
 .RDataTmp
 .Ruserdata
-*.Rproj
 .Rproj.user/
 
 # OS / Editor files

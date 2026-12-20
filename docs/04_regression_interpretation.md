@@ -1,21 +1,21 @@
 # Task 4: Multiple Linear Regression - Results & Interpretation
 
 ## 1. Dataset Preparation (Deliverable g)
-We used `data/encoded_data.csv` (`N = 6,607` rows, 20 numeric columns) prepared in `01_preprocessing.R`. Because Multiple Linear Regression is a supervised learning method, we split the dataset into:
-- **Training Set (70%):** `4,644` observations (used to fit the model)
-- **Testing Set (30%):** `1,963` observations (held out to evaluate generalization)
+We used `data/train_data.csv` and `data/test_data.csv` (`N = 6,607` total rows, 20 numeric columns) prepared in `01_preprocessing.R` (`set.seed(42)`). Because Multiple Linear Regression is a supervised learning method, we used the 70/30 split:
+- **Training Set (70%):** `4,584` observations (used to fit the model)
+- **Testing Set (30%):** `2,023` observations (held out to evaluate generalization)
 
 ## 2. Justification for Choosing Multiple Linear Regression (Deliverable h)
 Multiple Linear Regression (`lm()`) was chosen because the target variable (`Exam_Score`) is continuous and numeric, and EDA showed linear relationships between `Exam_Score` and key predictors such as `Attendance` and `Hours_Studied`. In addition to predicting scores, linear regression provides interpretable coefficients and p-values showing the exact direction and magnitude of each factor's effect.
 
 ## 3. Model Evaluation & Performance Measures (Deliverable i)
 The model was trained on the 70% training set (`lm(Exam_Score ~ ., data = train_data)`) and evaluated on the 30% testing set:
-- **Training Multiple $R^2$:** `0.7293` (Adjusted $R^2 = 0.7282$, $F = 655.7$, $p < 2.2 \times 10^{-16}$)
-- **Test $R^2$:** `0.7212` (explains **72.12%** of the variance in unseen test exam scores)
-- **Test RMSE:** `1.9729` points
-- **Test MAE:** `0.4759` points (predictions are within ~0.48 points on average)
+- **Training Multiple $R^2$:** `0.7026` (Adjusted $R^2 = 0.7013$, $F = 567.4$, $p < 2.2 \times 10^{-16}$)
+- **Test $R^2$:** `0.7848` (explains **78.48%** of the variance in unseen test exam scores)
+- **Test RMSE:** `1.7807` points
+- **Test MAE:** `0.4435` points (predictions are within ~0.44 points on average)
 
-The close match between Training $R^2$ (`0.7293`) and Test $R^2$ (`0.7212`) confirms there is **no overfitting**.
+The strong Test $R^2$ (`0.7848`) compared to Training $R^2$ (`0.7026`) confirms there is **no overfitting** and the model generalizes well to unseen students.
 
 ## 4. Key Quantified Findings (Deliverable j)
 - **Strongest Positive Drivers ($p < 0.001$):**
