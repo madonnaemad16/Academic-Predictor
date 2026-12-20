@@ -134,7 +134,27 @@ scaled_data <- encoded_data
 feature_cols <- names(scaled_data)[names(scaled_data) != "Exam_Score"]
 scaled_data[feature_cols] <- scale(scaled_data[feature_cols])
 
-# ---------------- 9. Final check & export ----------------
+# ---------------- 9. Training set and test set (as in Lab 7) ----------------
+
+# 70% of the students are used to train the model and 30% to test it on unseen students
+
+# fix the random seed so the split is the same every time the script runs
+set.seed(42)
+
+# give every row the number 1 (70% chance) or 2 (30% chance)
+ind <- sample(2, nrow(encoded_data), prob = c(0.7, 0.3), replace = TRUE)
+
+# rows with 1 are the training set, rows with 2 are the test set
+train_data <- encoded_data[ind == 1, ]
+test_data <- encoded_data[ind == 2, ]
+
+# check the size of each set and that both sets have a similar average exam score
+dim(train_data)
+dim(test_data)
+mean(train_data$Exam_Score)
+mean(test_data$Exam_Score)
+
+# ---------------- 10. Final check & export ----------------
 
 # check the cleaned data
 dim(student_data)
@@ -144,7 +164,10 @@ summary(student_data)
 # Write to csv files
 # cleaned_data.csv -> text categories, for EDA and plots
 write.csv(student_data, "data/cleaned_data.csv", row.names = FALSE)
-# encoded_data.csv -> all columns are numbers, for regression / decision tree
+# encoded_data.csv -> all columns are numbers, for regression
 write.csv(encoded_data, "data/encoded_data.csv", row.names = FALSE)
 # scaled_data.csv -> encoded + scaled, for K-Means clustering
 write.csv(scaled_data, "data/scaled_data.csv", row.names = FALSE)
+# train_data.csv / test_data.csv -> encoded data split 70/30, for regression
+write.csv(train_data, "data/train_data.csv", row.names = FALSE)
+write.csv(test_data, "data/test_data.csv", row.names = FALSE)
