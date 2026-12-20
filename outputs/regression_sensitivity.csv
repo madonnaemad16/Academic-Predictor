@@ -1,3 +1,0 @@
-"Model","Training_rows","Test_R2_all","Test_RMSE_all","Test_MAE_all","Test_R2_without_flagged","Test_RMSE_without_flagged","Test_MAE_without_flagged"
-"A: all training rows (main model)",5285,0.7674,1.8382,0.4607,0.9856,0.402,0.3267
-"B: without flagged training rows",5243,0.7681,1.8353,0.4099,0.9904,0.3276,0.2746

@@ -1,4 +1,4 @@
-"Metric","Training","Testing","Baseline_mean_predictor_test"
-"R2",0.718,0.7674,-5e-04
-"RMSE",2.0754,1.8382,3.8121
-"MAE",0.4971,0.4607,2.8454
+"Metric","Training","Testing"
+"R2",0.7027,0.7846
+"RMSE",2.1324,1.7816
+"MAE",0.5116,0.4441
