@@ -50,10 +50,12 @@ variance_explained <- kc$betweenss / kc$totss
 print(paste("Variance Explained (betweenss / totss):", round(variance_explained * 100, 2), "%"))
 
 library(cluster)
-dist_matrix <- dist(new_data)
-sil <- silhouette(kc$cluster, dist_matrix)
+set.seed(123)
+sil_idx <- sample(nrow(new_data), 2000)
+dist_matrix <- dist(new_data[sil_idx, ])
+sil <- silhouette(kc$cluster[sil_idx], dist_matrix)
 avg_sil <- mean(sil[, "sil_width"])
-print(paste("Average Silhouette Score (k = 3):", round(avg_sil, 4)))
+print(paste("Average Silhouette Score (2,000-row sample, k = 3):", round(avg_sil, 4)))
 
 # 5. Compare clusters with student Exam_Score levels (Low, Medium, High)
 cleaned_data$Performance_Level <- ifelse(cleaned_data$Exam_Score < 65, "Low",
@@ -128,6 +130,12 @@ legend("bottomright",
 dev.off()
 
 # 8. Plot Attendance vs Tutoring Sessions (shows Cluster 3 separation clearly)
+cluster_labels <- rep("", 3)
+cluster_labels[which.max(cluster_means$Attendance)] <- "High Attendance"
+cluster_labels[which.min(cluster_means$Attendance)] <- "Low Attendance"
+cluster_labels[which.max(cluster_means$Tutoring_Sessions)] <- "High Tutoring"
+legend_labels <- paste0("Cluster ", cluster_means$Cluster, " (", cluster_labels, ")")
+
 png("outputs/kmeans_attendance_vs_tutoring.png", width = 800, height = 600)
 plot(cleaned_data$Tutoring_Sessions, cleaned_data$Attendance,
      col = colors[kc$cluster],
@@ -140,7 +148,7 @@ points(cluster_means$Tutoring_Sessions, cluster_means$Attendance,
        pch = 8,
        cex = 2)
 legend("bottomright",
-       legend = c("Cluster 1 (High Attendance)", "Cluster 2 (Low Attendance)", "Cluster 3 (High Tutoring)"),
+       legend = legend_labels,
        col = colors,
        pch = 16)
 dev.off()
