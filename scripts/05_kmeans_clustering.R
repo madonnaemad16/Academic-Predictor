@@ -4,6 +4,7 @@
 # 1. Load the datasets
 scaled_data <- read.csv("data/scaled_data.csv", na.strings = "", header = TRUE)
 cleaned_data <- read.csv("data/cleaned_data.csv", na.strings = "", header = TRUE)
+dir.create("outputs", showWarnings = FALSE)
 
 dim(scaled_data)
 str(scaled_data)
@@ -43,6 +44,16 @@ kc <- kmeans(new_data, 3, iter.max = 50, nstart = 10)
 kc$size
 kc$centers
 head(kc$cluster, 30)
+
+# 4b. Clustering evaluation metrics (Variance Explained & Silhouette Score)
+variance_explained <- kc$betweenss / kc$totss
+print(paste("Variance Explained (betweenss / totss):", round(variance_explained * 100, 2), "%"))
+
+library(cluster)
+dist_matrix <- dist(new_data)
+sil <- silhouette(kc$cluster, dist_matrix)
+avg_sil <- mean(sil[, "sil_width"])
+print(paste("Average Silhouette Score (k = 3):", round(avg_sil, 4)))
 
 # 5. Compare clusters with student Exam_Score levels (Low, Medium, High)
 cleaned_data$Performance_Level <- ifelse(cleaned_data$Exam_Score < 65, "Low",
