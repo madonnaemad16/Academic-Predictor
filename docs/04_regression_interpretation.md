@@ -1,33 +1,26 @@
-# Member 4 — Multiple Linear Regression & Evaluation
-
-All numbers come from running `scripts/04_regression_evaluation.R` on the original, unmodified `data/cleaned_data.csv` (R 4.6.2, base R only, `set.seed(123)`). Raw output: `outputs/regression_summary.txt` and the other files in `outputs/` (section 11).
-
-Course references: **Lecture 8 (Linear Regression)** and the **"Regression Models" lab**. Section 10 shows how each step of the script maps to them.
+# Task 4 — Multiple Linear Regression & Evaluation
 
 ## 1. Why multiple linear regression?
 
-- Lecture 8: linear regression is used when the **outcome is continuous** and the inputs can be **continuous or discrete**. `Exam_Score` is a continuous score (55–100), and our 19 predictors are a mix of numeric and categorical variables, so this is exactly the case it was designed for. (Logistic regression, also in the lecture, is for categorical outcomes, so it does not apply to this target.)
+- Linear regression is used when the **outcome is continuous** and the inputs can be **continuous or discrete**. `Exam_Score` is a continuous score (55–100), and our 19 predictors are a mix of numeric and categorical variables, so this is exactly the case it was designed for.
 - The model output is a set of **coefficients showing the impact of each input on the outcome** plus a linear expression to estimate the outcome. This answers the project objective directly: which factors are associated with exam performance, and how well can the score be estimated.
-- Only this one technique is used here; the decision tree and k-means belong to other members.
 
 ## 2. Data preparation and variable handling
 
-- **Input:** `data/cleaned_data.csv` (Member 1's output): **6,607 rows × 20 columns, 0 missing values**. The file is read only; the script never writes to it.
+- **Input:** `data/cleaned_data.csv`: **6,607 rows × 20 columns, 0 missing values**.
 - **Target:** `Exam_Score`. **Predictors:** the other 19 columns.
   - **6 numeric:** `Hours_Studied`, `Attendance`, `Sleep_Hours`, `Previous_Scores`, `Tutoring_Sessions`, `Physical_Activity`.
   - **13 categorical, converted to factors:** `Parental_Involvement`, `Access_to_Resources`, `Motivation_Level`, `Family_Income`, `Teacher_Quality`, `Parental_Education_Level`, `Distance_from_Home`, `Peer_Influence`, `Extracurricular_Activities`, `Internet_Access`, `Learning_Disabilities`, `School_Type`, `Gender`.
-- **Categorical variables (lecture):** a category with *m* values is represented by **m−1 binary (0/1) variables**; the left-out category is the **reference case**, and each coefficient is the difference from it. `lm()` does this automatically for factors. We do not use the 1/2/3 codes of `encoded_data.csv`, because those would force equal steps between Low, Medium and High.
+- **Categorical variables:** a category with *m* values is represented by **m−1 binary (0/1) variables**; the left-out category is the **reference case**, and each coefficient is the difference from it. `lm()` does this automatically for factors. We do not use the 1/2/3 codes of `encoded_data.csv`, because those would force equal steps between Low, Medium and High.
 - **Reference levels:** `Low`, `High School`, `Near`, `Negative`, `No`, `Public`, `Female`.
 - This gives **27 slope coefficients + the intercept** (6 numeric + 21 dummy variables).
 - No scaling is applied, so coefficients are in real units (points per hour, per attendance point, …).
 
-## 3. Looking at the data before modelling (as in the lecture and lab)
-
-The lecture states that the basic assumption is a **linear relationship between the outcome and the inputs** and checks it with a scatterplot matrix (`pairs()`); the lab uses `cor()`.
+## 3. Looking at the data before modelling 
 
 - Correlation of each numeric predictor with `Exam_Score` (whole dataset): `Attendance` 0.581, `Hours_Studied` 0.446, `Previous_Scores` 0.175, `Tutoring_Sessions` 0.156, `Physical_Activity` 0.028, `Sleep_Hours` −0.017.
 - `outputs/regression_pairs.png`: `Exam_Score` increases roughly linearly with `Hours_Studied` and `Attendance`, with much weaker trends for `Previous_Scores` and `Tutoring_Sessions` (correlations 0.18 and 0.16) and almost none for `Sleep_Hours` and `Physical_Activity`. The same plot also shows a small group of students whose scores (about 80–100) lie far above the main band; they are examined in section 7.
-- **Intercept warning (lecture):** the intercept estimates the score when *all numeric inputs are 0* and all categories are at their reference level. In our data `Attendance` ranges 60–100, `Previous_Scores` 50–100, `Hours_Studied` 1–44 and `Sleep_Hours` 4–10, so no such student exists. The intercept (35.10) is therefore only a baseline of the equation, **not** a meaningful estimate for a real student.
+- **Intercept warning:** the intercept estimates the score when *all numeric inputs are 0* and all categories are at their reference level. In our data `Attendance` ranges 60–100, `Previous_Scores` 50–100, `Hours_Studied` 1–44 and `Sleep_Hours` 4–10, so no such student exists. The intercept (35.10) is therefore only a baseline of the equation, **not** a meaningful estimate for a real student.
 
 ## 4. Training / testing split
 
@@ -41,9 +34,9 @@ The lecture states that the basic assumption is a **linear relationship between 
 Exam_Score = c0 + c1·Hours_Studied + c2·Attendance + ... + (dummy variables)     fitted with lm(Exam_Score ~ ., data = train)
 ```
 
-- `lm()` uses ordinary least squares (lecture): it picks the line that minimises the sum of squared vertical differences between the points and the fit.
+- `lm()` uses ordinary least squares: it picks the line that minimises the sum of squared vertical differences between the points and the fit.
 - All predictors are kept; no variable selection.
-- As in the lab, a prediction can be obtained **by hand** (intercept + Σ coefficient × value) or with **`predict()`**. The script does both for the first test student: **74.1639** with each method.
+- A prediction can be obtained **by hand** (intercept + Σ coefficient × value) or with **`predict()`**. The script does both for the first test student: **74.1639** with each method.
 - The overall F-test is highly significant (F = 495.6 on 27 and 5,257 degrees of freedom, p < 2.2e-16).
 
 ## 6. Evaluation metrics and results
@@ -102,7 +95,7 @@ What this shows:
 
 - On all test rows, A and B have almost the same RMSE and R²: the error is caused by the flagged test students, which no model built from these predictors can explain. The last column is only a diagnostic; removing hard rows after seeing them is not a fair test, so the headline results are those of section 6.
 - The 42 flagged training students **bias model A slightly**: they pull the intercept up by 0.67 (35.10 vs 34.43) and shift other coefficients by at most 0.17 (the `Learning_Disabilities` effect goes from −0.83 to −1.00; `Physical_Activity` from 0.19 to 0.24). All other differences are smaller, see section 9.
-- The students were **not removed** from the dataset or from the main model: deciding whether to remove them is a cleaning decision for the whole team (Member 1's step), and the course material does not cover outlier removal.
+- The students were **not removed** from the dataset or from the main model.
 
 ## 8. Residual checks
 
@@ -145,7 +138,7 @@ Coefficients: points of `Exam_Score` per unit, others held fixed. "Main" is mode
 | School_Type: Private vs Public | −0.021 | +0.005 | **0.737** (main) |
 | Gender: Male vs Female | −0.046 | −0.013 | **0.427** (main) |
 
-How to read a coefficient (as in the lecture): for `Hours_Studied`, one more hour is associated with +0.294 points on average, other inputs fixed; for a dummy such as `Access_to_Resources` High, students with High access score on average 2.08 points more than students with Low access, other inputs fixed.
+How to read a coefficient: for `Hours_Studied`, one more hour is associated with +0.294 points on average, other inputs fixed; for a dummy such as `Access_to_Resources` High, students with High access score on average 2.08 points more than students with Low access, other inputs fixed.
 
 1. **Predictive performance:** test R² = 0.767, RMSE = 1.84, MAE = 0.46 points (baseline RMSE 3.81); 98.8 % of training residuals are within ±1 point. See section 7 for what drives the gap between MAE and RMSE.
 2. **Strongest effects** (largest t-values): `Attendance` (t = 79) and `Hours_Studied` (t = 61), then `Access_to_Resources` High, `Previous_Scores`, `Parental_Involvement` High and `Tutoring_Sessions` (t ≈ 22–25).
@@ -155,25 +148,7 @@ How to read a coefficient (as in the lecture): for `Hours_Studied`, one more hou
 6. **Other coefficients are stable:** apart from the intercept, no coefficient changes by more than 0.17 points when the 50 students are left out, and every predictor that was significant stays significant.
 7. These are **associations**, not proof of cause and effect.
 
-## 10. Alignment with the course material
-
-| Course item | In our work |
-| :--- | :--- |
-| Lecture: outcome continuous, inputs continuous or discrete | Section 1 |
-| Lecture: read the data and display its first rows | `head(df)`, `str(df)` |
-| Lecture: scatterplot matrix `pairs()` to check the linear relationship | `regression_pairs.png` |
-| Lab: `cor()` between inputs and outcome | Section 3 |
-| Lecture/lab: fit with `lm()`, look at `summary()` | `lm(Exam_Score ~ ., data = train)` and `summary(model)` |
-| Lecture: interpret numeric coefficients and 0/1 dummy coefficients against the reference case | Section 9 |
-| Lecture: m−1 binary variables per category | Factors with explicit reference levels (section 2) |
-| Lecture: caution about the intercept and values outside the data | Section 3 |
-| Lab: prediction by hand with the coefficients and with `predict()` | Script section 6 (both give 74.1639) |
-| *Not in the course files, but required by the project description / README:* training/testing split, R², RMSE, MAE, residual plots | Sections 4, 6 and 8 |
-| *Our addition for the 50 students:* flagging by prediction error and one extra `lm()` refit (sensitivity check) | Section 7; uses only `lm()` and `predict()` |
-
-Notes on this alignment: the lab slides 7–8 and the R-output pages of the lecture (pp. 28–32) are screenshots that could not be read here; they were matched from their captions and the text around them, so the interpretation steps should be checked against those images. The previous version of the script also used the `car` package, VIF, a Shapiro-Wilk test, a non-constant-variance test, Cook's distance and a "test adjusted R²"; none of these are in the course material and they were removed.
-
-## 11. Limitations
+## 10. Limitations
 
 - **Association, not causation:** the data are observational.
 - **50 unexplained students (0.76 %)** with scores 15–30 points above their predictions. They lower R², raise RMSE, slightly bias the main model and make the error distribution non-normal. They were kept in the main model; any decision to remove them should be taken for the whole project.
@@ -186,7 +161,7 @@ Notes on this alignment: the lab slides 7–8 and the R-output pages of the lect
 - **Single split:** a different seed would give slightly different metrics.
 - **Multicollinearity** was checked only with pairwise correlations; **independence** was not tested.
 
-## 12. Output files
+## 11. Output files
 
 | File | Content |
 | :--- | :--- |
