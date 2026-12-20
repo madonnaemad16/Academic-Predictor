@@ -1,0 +1,81 @@
+
+================ REGRESSION RESULTS SUMMARY ================
+Target: Exam_Score | Predictors: 19 | Model terms (slopes, incl. dummies): 27 
+Training rows: 5285 | Testing rows: 1322 | seed = 123
+
+--- Performance (main model, all rows) ---
+ Metric Training Testing Baseline_mean_predictor_test
+     R2   0.7180  0.7674                      -0.0005
+   RMSE   2.0754  1.8382                       3.8121
+    MAE   0.4971  0.4607                       2.8454
+
+Adjusted R2 (training model): 0.7165 
+Residual standard error (training): 2.0809 
+Overall F-test p-value: < 2.22e-16 
+Test predictions above 100: 0 
+Prediction check, first test student: by hand = 74.1639 | predict() = 74.1639 
+
+--- Residual checks (see plots) ---
+Training residuals within +/- 1 point: 98.8 %
+Largest |correlation| between predictors of DIFFERENT variables: 0.041 ( Physical_Activity & Family_IncomeHigh )
+
+--- Students with |error| > 5 points ---
+Flagged: training = 42 | testing = 8 | total = 50 of 6607 
+Direction: actual score ABOVE prediction: training = 42 | testing = 8 
+Largest |error| of a NOT flagged student: 1.68 | smallest |error| of a flagged student: 14.67 
+Highest Exam_Score among the other students: 79 | students scoring higher: 48 | of them flagged: 48 
+Flagged students' Exam_Score: min 78 | median 88.5 | max 100 
+Average of numeric predictors, flagged vs others:
+        Hours_Studied Attendance Sleep_Hours Previous_Scores Tutoring_Sessions
+flagged         19.42      78.88        6.84           73.58              1.46
+others          19.98      79.99        7.03           75.08              1.49
+        Physical_Activity
+flagged              2.64
+others               2.97
+Share of the squared TEST error coming from the flagged test students: 95.2 %
+
+--- Sensitivity check: model without the flagged training rows ---
+                             Model Training_rows Test_R2_all Test_RMSE_all
+ A: all training rows (main model)          5285      0.7674        1.8382
+  B: without flagged training rows          5243      0.7681        1.8353
+ Test_MAE_all Test_R2_without_flagged Test_RMSE_without_flagged
+       0.4607                  0.9856                    0.4020
+       0.4099                  0.9904                    0.3276
+ Test_MAE_without_flagged
+                   0.3267
+                   0.2746
+Model B training R2: 0.9905 | residual standard error: 0.3271 
+
+--- Significant predictors (p < 0.05), main model, sorted by |t| ---
+                                     Estimate Std. Error t value Pr(>|t|)
+Attendance                             0.1980     0.0025 79.0132        0
+Hours_Studied                          0.2936     0.0048 60.6928        0
+Access_to_ResourcesHigh                2.0808     0.0828 25.1234        0
+Previous_Scores                        0.0475     0.0020 23.7461        0
+Parental_InvolvementHigh               1.9753     0.0836 23.6183        0
+Tutoring_Sessions                      0.5104     0.0234 21.8181        0
+Access_to_ResourcesMedium              1.1013     0.0762 14.4605        0
+Family_IncomeHigh                      1.0914     0.0796 13.7062        0
+Peer_InfluencePositive                 1.0236     0.0775 13.2111        0
+Motivation_LevelHigh                   1.0646     0.0826 12.8941        0
+Parental_Education_LevelPostgraduate   0.9612     0.0761 12.6229        0
+Parental_InvolvementMedium             0.8798     0.0759 11.5901        0
+Teacher_QualityHigh                    1.1194     0.1038 10.7851        0
+Extracurricular_ActivitiesYes          0.5790     0.0584  9.9165        0
+Distance_from_HomeFar                 -0.9065     0.0988 -9.1717        0
+Learning_DisabilitiesYes              -0.8319     0.0936 -8.8882        0
+Internet_AccessYes                     0.9421     0.1087  8.6676        0
+Motivation_LevelMedium                 0.5389     0.0664  8.1105        0
+Family_IncomeMedium                    0.5034     0.0639  7.8829        0
+Distance_from_HomeModerate            -0.4962     0.0639 -7.7664        0
+Parental_Education_LevelCollege        0.4750     0.0660  7.1917        0
+Physical_Activity                      0.1879     0.0278  6.7557        0
+Peer_InfluenceNeutral                  0.5033     0.0780  6.4565        0
+Teacher_QualityMedium                  0.5365     0.0968  5.5443        0
+
+--- NOT significant (p >= 0.05), main model ---
+                   Estimate Std. Error t value Pr(>|t|)
+Sleep_Hours          0.0022     0.0197  0.1136   0.9095
+School_TypePrivate  -0.0210     0.0625 -0.3361   0.7368
+GenderMale          -0.0460     0.0579 -0.7938   0.4274
+============================================================
